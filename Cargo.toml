@@ -1,0 +1,20 @@
+[package]
+name = "wang-lsp"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Language Server Protocol server for the Wang language"
+repository = "https://github.com/neko233-com/wang-LSP"
+
+[[bin]]
+name = "wang-lsp"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+wang-core = { git = "https://github.com/neko233-com/wang", rev = "2468cb2db53b15d99d9bba0872cab6adb05800a1" }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

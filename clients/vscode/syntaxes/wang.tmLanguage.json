@@ -1,0 +1,76 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Wang",
+  "scopeName": "source.wang",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#annotations" },
+    { "include": "#numbers" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#functions" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        { "name": "comment.line.double-slash.wang", "match": "//.*$" },
+        { "name": "comment.block.wang", "begin": "/\\*", "end": "\\*/" }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        { "name": "string.quoted.raw.wang", "begin": "r#+\"", "end": "\"#+" },
+        { "name": "string.quoted.double.wang", "begin": "\"", "end": "\"", "patterns": [
+          { "name": "constant.character.escape.wang", "match": "\\\\." }
+        ] },
+        { "name": "string.quoted.bytes.wang", "begin": "b\"", "end": "\"" }
+      ]
+    },
+    "annotations": {
+      "patterns": [
+        { "name": "meta.annotation.wang", "match": "@[A-Za-z_][A-Za-z0-9_]*" }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        { "name": "constant.numeric.hex.wang", "match": "\\b0[xX][0-9a-fA-F_]+\\b" },
+        { "name": "constant.numeric.float.wang", "match": "\\b[0-9][0-9_]*\\.[0-9][0-9_]*(?:[eE][+-]?[0-9]+)?\\b" },
+        { "name": "constant.numeric.integer.wang", "match": "\\b[0-9][0-9_]*\\b" }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.wang",
+          "match": "\\b(as|async|await|break|continue|else|for|if|in|return|while)\\b"
+        },
+        {
+          "name": "keyword.declaration.wang",
+          "match": "\\b(class|enum|extern|fn|hot|implements|import|interface|let|new|pub|readonly|struct|val|var|wang)\\b"
+        },
+        {
+          "name": "constant.language.boolean.wang",
+          "match": "\\b(true|false)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "support.type.primitive.wang",
+          "match": "\\b(bool|bytes|float32|float64|int|int8|int16|int32|int64|json|string|uint8|uint16|uint32|uint64|void)\\b"
+        },
+        {
+          "name": "support.type.class.wang",
+          "match": "\\b[A-Z][A-Za-z0-9_]*\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        { "name": "entity.name.function.wang", "match": "\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\()" }
+      ]
+    }
+  }
+}

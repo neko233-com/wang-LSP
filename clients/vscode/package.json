@@ -1,0 +1,62 @@
+{
+  "name": "wang-lsp",
+  "displayName": "Wang Language (LSP)",
+  "description": "Language Server Protocol support for the Wang programming language",
+  "version": "0.1.0",
+  "publisher": "neko233-com",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/neko233-com/wang-LSP"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:wang"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "wang",
+        "aliases": [
+          "Wang",
+          "wang"
+        ],
+        "extensions": [
+          ".wang"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "wang",
+        "scopeName": "source.wang",
+        "path": "./syntaxes/wang.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Wang LSP",
+      "properties": {
+        "wang.lsp.path": {
+          "type": "string",
+          "default": "wang-lsp",
+          "description": "Path to the wang-lsp executable."
+        },
+        "wang.lsp.args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Extra arguments passed to wang-lsp."
+        }
+      }
+    }
+  }
+}
